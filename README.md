@@ -17,6 +17,10 @@
 ---
 
 Chord is a **free** macOS desktop application that provides a convenient graphical interface to manage your local personal AI agent.
+<p align="center">
+<img width="45%"  alt="CleanShot 2026-01-27 at 03 25 03@2x" src="https://github.com/user-attachments/assets/0215367f-4c87-486f-b87e-510388203c99" />
+<img width="45%"  alt="CleanShot 2026-01-27 at 03 24 16@2x" src="https://github.com/user-attachments/assets/c926ac28-503c-42b3-b472-a0b0909029a2" />
+</p>
 
 ## Install
 
