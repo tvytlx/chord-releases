@@ -80,7 +80,7 @@ flowchart TD
 ```
 
 For example, when the coding agent tried to send your .env file to a public GitHub Gist which is very risky, the security layer will catch it immediately.  
-<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/1be1c292-678c-48b9-9213-39f37212abf8" />
+<img width="1000" height="800" alt="image" src="security_audit_demo.png" />
 
 ---
 
