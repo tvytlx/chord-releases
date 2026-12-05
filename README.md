@@ -1,163 +1,115 @@
 # Chord
 
 <p align="center">
-  <img src="icon_256x256.png" width="128" height="128" alt="Chord Logo">
+  <img src="icon_256x256.png" width="128" height="128" alt="Chord App Icon">
 </p>
 
 <p align="center">
-  <strong>A native macOS app for managing your local AI agent</strong>
+  <strong>A native macOS &amp; iOS AI workspace for controlling your Mac, Linux servers, and remote Macs — anywhere, with zero server-side install.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/tvytlx/chord/releases/latest">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release-blue?style=for-the-badge" alt="Download">
+  <a href="https://github.com/tvytlx/chord-releases/releases/latest">
+    <img src="https://img.shields.io/badge/Download-macOS%20Latest-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Download Latest Release">
+  </a>
+  <a href="https://chord.yez.llc">
+    <img src="https://img.shields.io/badge/Website-chord.yez.llc-161618?style=for-the-badge" alt="Website">
+  </a>
+  <a href="https://github.com/tvytlx/chord-releases/issues">
+    <img src="https://img.shields.io/badge/Issues-Report%20Bug-2EA043?style=for-the-badge" alt="Issues">
   </a>
 </p>
 
 ---
 
-Chord is a **free** macOS desktop application that provides a convenient graphical interface to manage your local personal AI agent.
-<p align="center">
-<img width="45%"  alt="CleanShot 2026-01-27 at 03 25 03@2x" src="https://github.com/user-attachments/assets/0215367f-4c87-486f-b87e-510388203c99" />
-<img width="45%"  alt="CleanShot 2026-01-27 at 03 24 16@2x" src="https://github.com/user-attachments/assets/c926ac28-503c-42b3-b472-a0b0909029a2" />
-</p>
+**Chord** turns your Mac into a fast, native SwiftUI hub that orchestrates multiple AI coding agents (**OpenAI Codex**, **Anthropic Claude Code**, and **Antigravity**) across **This Mac** and all of your **Linux servers, Mac minis, and other Macs** — and lets you monitor, chat, and approve actions remotely from **Chord for iPhone** over direct Wi-Fi, Tailscale, or zero-trust end-to-end encrypted relay.
 
-## Install
+## Install (macOS)
 
-**[⬇️ Download the latest release from GitHub Releases](https://github.com/tvytlx/chord-releases/releases/latest)**
+**[⬇️ Download the latest release (`Chord-x.x.x.dmg`)](https://github.com/tvytlx/chord-releases/releases/latest)**
 
-1. Download `Chord-x.x.x.dmg` from the latest release
-2. Open `Chord-x.x.x.dmg` and drag `Chord.app` to your Applications folder
-3. Launch Chord — the app will guide you through setup
+1. Download `Chord-x.x.x.dmg` from the latest release (Universal binary: Apple Silicon & Intel).
+2. Open the DMG and drag **Chord.app** into your **Applications** folder.
+3. Launch **Chord** — it automatically detects your installed official CLIs and guides you through connecting your AI accounts, SSH servers, and iPhone.
 
 ### Requirements
 
-- macOS 13.0 (Ventura) or later
-- Node.js 18+ (the app will help you set this up)
+- **macOS 13.5 (Ventura) or later**
+- At least one official local AI CLI installed on your Mac (BYO subscription or API key):
+  - **OpenAI Codex CLI** — `brew install --cask codex` or `npm i -g @openai/codex`
+  - **Anthropic Claude Code** — `curl -fsSL https://claude.ai/install.sh | bash`
+  - **Antigravity CLI** (`agy`) — official Antigravity CLI with ACP support
 
 ---
 
-## Security & Trust
-
-We take security seriously. Here's how we ensure Chord is safe to use:
-
-### Apple Notarization
-
-- ✅ **Developer ID Signed** — The app is signed with an Apple Developer ID certificate
-- ✅ **Apple Notarized** — Apple has scanned the app for malware and approved it for distribution
-- ✅ **Gatekeeper Compatible** — macOS recognizes the app as safe
-
-### Automatic Updates
-
-- ✅ **Sparkle Framework** — Industry-standard update mechanism used by thousands of Mac apps
-- ✅ **EdDSA Signed Updates** — Every update is cryptographically signed
-- ✅ **Tamper-proof** — Updates cannot be modified without detection
-
-### AI-Powered Security Audit
-
-The underlying agent framework includes a built-in security layer that protects your system from potentially dangerous AI-generated commands:
-
-- 🛡️ **Real-time Analysis** — Every shell command is analyzed by AI before execution
-- 🚦 **Risk Classification** — Commands are classified as `none`, `low`, or `critical` risk
-- ⚠️ **User Confirmation** — Critical operations (destructive commands, credential access, privilege escalation) require your explicit approval via chat message
-- 📝 **Audit Logging** — All tool calls are logged for review
-- ✅ **Whitelist Support** — Define trusted command patterns to skip analysis
-
-Safe operations (read, ls, grep) pass through instantly. Risky commands wait for your approval — you stay in control.
+## How Chord Works
 
 ```mermaid
-flowchart TD
-    ToolCall[Tool Call Event] --> WhitelistCheck{Regex Whitelist Check}
-    WhitelistCheck -->|Matches Whitelist| Pass[Pass Through]
-    WhitelistCheck -->|No Match| AIAnalysis[AI Security Analysis]
-    AIAnalysis --> RiskLevel{Risk Level}
-    RiskLevel -->|None / Low Risk| LogAndPass[Log & Pass]
-    RiskLevel -->|Critical Risk| Block[Block Execution]
-    Block --> TelegramAsk[Send Telegram Confirmation]
-    TelegramAsk --> UserChoice{User Choice}
-    UserChoice -->|Approve| Resume[Continue Execution]
-    UserChoice -->|Stop| Abort[Abort Session]
-    Pass --> AuditLog[Write to Audit Log]
-    LogAndPass --> AuditLog
-    Resume --> AuditLog
-    Abort --> AuditLog
+flowchart LR
+    Phone["iPhone · Chord iOS"]
+    Link["LAN · Tailscale P2P · E2EE Blind Relay"]
+    Mac["Your Mac · Chord Hub\nCodex · Claude Code · Antigravity"]
+    Linux["Linux Servers\n(SSH · Zero Install)"]
+    Mini["Mac mini\n(SSH · Zero Install)"]
+    Other["Other Macs\n(SSH · Zero Install)"]
+
+    Phone <-->|"CryptoKit E2EE"| Link
+    Link <-->|"CryptoKit E2EE"| Mac
+    Mac <-->|"OpenSSH Multiplexed"| Linux
+    Mac <-->|"OpenSSH Multiplexed"| Mini
+    Mac <-->|"OpenSSH Multiplexed"| Other
 ```
-
-For example, when the coding agent tried to send your .env file to a public GitHub Gist which is very risky, the security layer will catch it immediately.  
-<img width="1000" height="800" alt="image" src="security_audit_demo.png" />
-
----
-
-## Privacy
-
-**Your conversations, bot tokens, and API keys stay on your device — we never see them.**
-
-We collect anonymous usage statistics (app version, session duration, region) to improve the product. You can opt out anytime in Settings. We never collect your identity, chat content, or credentials.
 
 ---
 
 ## Features
 
-### 🚀 Easy Setup
+### Multi-Provider AI Workspace (Official CLIs Only)
+- **OpenAI Codex** (`codex app-server`), **Anthropic Claude Code** (`claude` stream-json), and **Antigravity** (`agy acp`) in one unified native workspace.
+- **Account-safe by design**: communicates strictly with official, unmodified local CLIs over stdio protocols — never spoofs OAuth HTTP requests or scrapes cookies.
+- **Multi-account isolation**: supports isolated `CODEX_HOME` and `CLAUDE_CONFIG_DIR` profiles per account.
+- **Live quota tracking**: real-time remaining allowance visibility across providers, including dual **5-hour + 7-day** subscription windows for Codex and Claude Code.
 
-- Guided onboarding to configure your Telegram bot
-- Automatic Node.js and tg-agent detection
-- One-click installation of dependencies
+### Agentless Remote Server & Multi-Mac Control
+- Manage Linux servers, Mac minis, and other Macs with **zero daemon or agent installed on remote machines**.
+- Uses macOS's native OpenSSH with `ControlMaster` connection multiplexing, SSH Agent / private key files, macOS Keychain passwords, and one-click `~/.ssh/config` import.
+- Interactive remote folder browser when pinning projects to remote servers.
+- Built-in local MCP SSH bridge brings remote command execution and file tools cleanly to Codex, Claude Code, and Antigravity alike.
 
-### 📊 Dashboard
+### Native iOS Companion & Zero-Trust E2EE Sync
+- Control your Mac hub and server fleet from **iPhone** over **LAN (Bonjour)**, **Tailscale peer-to-peer** (zero cloud traffic), or **End-to-End Encrypted Cloud Relay** on any Wi-Fi or 5G network.
+- Every frame between iPhone and Mac is encrypted on-device using Apple CryptoKit (**Ed25519** key pinning + **X25519** forward secrecy + **ChaCha20-Poly1305** AEAD).
+- Approve or decline shell commands and file edits directly from your Mac or iPhone with per-session **Ask** and **Auto** execution policies.
 
-- Start/stop tg-agent with a single click
-- Real-time process logs
-- View active chat sessions
+### Native macOS Craft & Auto Updates
+- Built in Swift & SwiftUI with `⌘K` Quick Jump palette, real-time Markdown & tool activity cards, menu bar access, and per-project multi-session history.
+- Signed and **Apple Notarized** with `Developer ID Application`, plus cryptographically verified **Sparkle EdDSA** automatic updates.
 
-### ⚙️ Settings
+---
 
-- Telegram bot configuration
-- Proxy support (auto-detect system proxy or manual)
-- Workspace directory configuration
-- LLM provider management (via Telegram commands)
+## Security, Trust & Privacy
 
-### 🔄 Auto Updates
+- **Apple Developer ID Signed & Notarized** — verified by Apple Gatekeeper for safe distribution outside the Mac App Store.
+- **Sparkle EdDSA Signed Updates** — every automatic update is cryptographically signed and tamper-evident.
+- **Local-First & Zero-Trust** — chat history, projects, SSH keys, and AI credentials stay strictly on your Mac (`~/Library/Application Support/Chord/` and Apple Keychain). Our optional Cloud Relay routes only opaque ciphertext in memory and stores zero message contents.
 
-- Automatic update checks
-- Secure, signed updates via Sparkle
-- Never miss a new feature
-
-### 📌 Menu Bar Mode
-
-- Runs quietly in your menu bar
-- Quick access to start/stop
-- Close window without quitting — tg-agent keeps running
-
-### ☁️ iCloud Sync (Optional)
-
-- Sync config across your Macs
-- Backup your settings to iCloud Drive
-- Full control — enable only if you want it
+Read the full [Privacy Policy](https://chord.yez.llc/privacy) and [Support Guide](https://chord.yez.llc/support).
 
 ---
 
 ## FAQ
 
-### Is Chord free?
+### Does Chord require installing anything on my Linux servers or remote Macs?
+**No.** Chord connects over standard OpenSSH from your Mac hub. Remote targets only need normal SSH access.
 
-**Yes, completely free.**
+### Are my AI subscriptions safe to use with Chord?
+**Yes.** Chord exclusively invokes your locally installed official CLIs (`codex`, `claude`, `agy`) over their official protocols without modifying binaries or spoofing OAuth requests.
 
-### Is my data safe?
-
-Yes. All your personal data (conversations, bot tokens, API keys) is stored locally on your Mac and never transmitted. We collect only anonymous usage statistics (which you can opt out of) — we never see your identity or chat content.
-
-### Why does macOS warn me about the app?
-
-Because Chord is distributed outside the Mac App Store. The app is fully signed and notarized by Apple, which means Apple has verified it doesn't contain malware. You can safely open it by right-clicking and selecting "Open".
-
-### What is tg-agent?
-
-[tg-agent](https://www.npmjs.com/package/tg-agent) is the underlying AI agent framework that powers Chord. Chord is a graphical manager for tg-agent — it handles starting, stopping, and configuring the agent without you needing to use the terminal.
+### How do I report a bug or request a feature?
+Open an issue in [GitHub Issues](https://github.com/tvytlx/chord-releases/issues) or visit [chord.yez.llc/support](https://chord.yez.llc/support).
 
 ---
 
-
 <p align="center">
-  Made with ❤️ for the AI community
+  Built by <a href="https://yez.llc">Yez LLC</a> · <a href="https://chord.yez.llc">chord.yez.llc</a>
 </p>
